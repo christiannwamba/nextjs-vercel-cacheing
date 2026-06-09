@@ -16,8 +16,14 @@ npm run build
 npm run start        # http://localhost:3000
 ```
 
-Locally the cache header is **`x-nextjs-cache`** (`HIT | STALE | MISS`).
-On Vercel it is **`x-vercel-cache`** (`HIT | STALE | MISS | PRERENDER`).
+Locally the cache header is **`x-nextjs-cache`**; on Vercel it is
+**`x-vercel-cache`** (`HIT | STALE | MISS | PRERENDER`).
+
+> Local caveat: under `next start`, a served-stale response is still labelled
+> `x-nextjs-cache: HIT` — it does **not** print `STALE`. So locally the reliable
+> signal for the ISR window expiring is the **timestamp/value changing**
+> (old on the first post-expiry request, new on the next). The explicit
+> `x-vercel-cache: STALE` only appears once deployed to Vercel.
 
 > Edge redirects (`vercel.json`) and the Vercel dashboard metrics only apply
 > once deployed (or under `vercel dev`). Everything else is verifiable locally.
