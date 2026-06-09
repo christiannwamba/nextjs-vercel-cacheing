@@ -15,6 +15,15 @@ import type { CmsPayload } from "@/lib/cms";
 
 const VALID = new Set(["a", "b", "c"]);
 
+// Returning [] (instead of [{slug:'a'},…]) means NOTHING is prerendered at build
+// — so we never fetch localhost during `next build`. With dynamicParams = true
+// (default), each /tag/* page is generated + cached on its FIRST request (ISR),
+// giving every path its own full-route cache. That per-path cache is what makes
+// the path-vs-tag contrast work.
+export function generateStaticParams() {
+  return [];
+}
+
 function baseUrl(): string {
   if (process.env.BASE_URL) return process.env.BASE_URL;
   if (process.env.VERCEL_URL) return `https://${process.env.VERCEL_URL}`;
