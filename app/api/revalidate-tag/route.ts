@@ -11,7 +11,10 @@ export async function POST(_req: NextRequest) {
   // simulate the editor publishing the shared record
   const updated = bumpRecord("shared");
 
-  revalidateTag("shared-content");
+  // Next 16 requires a cache-life profile. { expire: 0 } = immediate expiration
+  // so the change is visible on the very NEXT request (CMS-webhook semantics).
+  // Use "max" instead for stale-while-revalidate behaviour.
+  revalidateTag("shared-content", { expire: 0 });
 
   return NextResponse.json({
     revalidated: true,
